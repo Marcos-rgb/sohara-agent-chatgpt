@@ -15,7 +15,6 @@ function record(event) {
 
 chrome.runtime.onStartup.addListener(() => { void record({ kind: 'reset-presence' }); });
 chrome.tabs.onRemoved.addListener((tab) => { void record({ kind: 'close', tab }); });
-chrome.action.onClicked.addListener(() => { void chrome.tabs.create({ url: chrome.runtime.getURL('browser-office.html') }); });
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (!message || typeof message !== 'object') return false;

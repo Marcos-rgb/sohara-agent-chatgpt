@@ -1,5 +1,5 @@
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { useEffect, useRef } from 'react';
+import { Component, useEffect, useRef, type ReactNode } from 'react';
 import type { Group, OrthographicCamera } from 'three';
 import { detectWebGL } from '../office/webgl.ts';
 import type { ChatHouse } from '../../extensions/chatgpt-browser/presence.js';
@@ -78,21 +78,39 @@ function FitNeighborhood() {
   return null;
 }
 
+function SceneUnavailable() {
+  return <p className="scene-empty">A cena 3D está indisponível. As casinhas continuam acessíveis na lista.</p>;
+}
+
+class SceneBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+
+  render() {
+    return this.state.failed ? <SceneUnavailable /> : this.props.children;
+  }
+}
+
 export function Neighborhood({ lots }: { lots: Lot[] }) {
   const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
-  if (!webgl) return <p className="scene-empty">O WebGL está indisponível. As casinhas continuam acessíveis na lista.</p>;
+  if (!webgl) return <SceneUnavailable />;
   return (
-    <Canvas orthographic dpr={[1, 1.5]} camera={{ position: [10, 12, 12], zoom: 47, near: 0.1, far: 90 }}
-      onCreated={({ camera }) => camera.lookAt(0, 0, 0)}>
-      <FitNeighborhood />
-      <color attach="background" args={['#121a2e']} />
-      <ambientLight intensity={1.25} />
-      <directionalLight position={[-3, 8, 5]} intensity={2.1} color="#ffdfbd" />
-      <mesh position={[0, -0.23, 0.25]}>
-        <boxGeometry args={[8.25, 0.24, 8.75]} />
-        <meshStandardMaterial color="#233638" />
-      </mesh>
-      {lots.map((lot, index) => <Home key={lot.id} lot={lot} index={index} reduced={reduced} />)}
-    </Canvas>
+    <SceneBoundary>
+      <Canvas orthographic fallback={<SceneUnavailable />} dpr={[1, 1.5]} camera={{ position: [10, 12, 12], zoom: 47, near: 0.1, far: 90 }}
+        onCreated={({ camera }) => camera.lookAt(0, 0, 0)}>
+        <FitNeighborhood />
+        <color attach="background" args={['#121a2e']} />
+        <ambientLight intensity={1.25} />
+        <directionalLight position={[-3, 8, 5]} intensity={2.1} color="#ffdfbd" />
+        <mesh position={[0, -0.23, 0.25]}>
+          <boxGeometry args={[8.25, 0.24, 8.75]} />
+          <meshStandardMaterial color="#233638" />
+        </mesh>
+        {lots.map((lot, index) => <Home key={lot.id} lot={lot} index={index} reduced={reduced} />)}
+      </Canvas>
+    </SceneBoundary>
   );
 }

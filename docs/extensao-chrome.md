@@ -7,7 +7,7 @@ A extensão Sohara Agent acompanha as conversas que você abre no ChatGPT comum,
 1. Extraia o ZIP da extensão para uma pasta. O arquivo `manifest.json` deve estar diretamente dentro dela.
 2. No Chrome, abra `chrome://extensions` e ative **Modo do desenvolvedor**.
 3. Clique em **Carregar sem compactação** e selecione a pasta extraída que contém `manifest.json`.
-4. Recarregue a aba que já estava aberta em `chatgpt.com`. Use o menu de extensões do Chrome para abrir **Sohara Agent — Casas do ChatGPT**.
+4. Recarregue a aba que já estava aberta em `chatgpt.com`. No menu de extensões do Chrome, clique em **Sohara Agent — Casas do ChatGPT** e depois em **Abrir escritório**. Você também pode abrir pelas **Opções da extensão**, na tela de detalhes.
 
 Se estiver compilando pelo repositório, rode `npm ci` e `npm run build:extension`, depois selecione a pasta `dist-extension` no terceiro passo.
 

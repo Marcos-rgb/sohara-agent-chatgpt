@@ -10,6 +10,8 @@ const files = [
 ];
 await Promise.all([
   copyFile(new URL('manifest.json', source), new URL('manifest.json', output)),
+  copyFile(new URL('popup.html', source), new URL('popup.html', output)),
+  copyFile(new URL('popup.css', source), new URL('popup.css', output)),
   copyFile(new URL('../LICENSE', import.meta.url), new URL('LICENSE', output)),
   copyFile(new URL('../docs/extensao-chrome.md', import.meta.url), new URL('INSTALACAO.md', output)),
   ...files.map(([file, format]) => build({
