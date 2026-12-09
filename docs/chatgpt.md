@@ -20,6 +20,24 @@ npm start
 
 No ChatGPT, abra **Plugins → Pessoais → Criados por você**, selecione **Sohara Agent** e instale ou conecte se aparecer essa opção. Em uma conversa, digite `@Sohara Agent` e peça para abrir o quadro com as tarefas da conversa.
 
+## Acompanhar o Codex em tempo real
+
+Atualize o repositório e inicie o escritório local:
+
+```powershell
+git pull
+npm ci
+npm run live
+```
+
+Abra [Escritório ao vivo](http://127.0.0.1:4317/#/office) e mantenha o terminal aberto. Abra uma nova sessão da extensão **Codex** na pasta `sohara-agent-chatgpt`. Confie no projeto e revise os hooks do Sohara quando o Codex pedir. Na interface de terminal do Codex, use `/hooks` para revisar os hooks do projeto.
+
+Envie uma tarefa no Codex, como “Peça ao planejador e ao revisor para analisar este repositório e me diga o que encontraram, sem editar arquivos”. A sessão e os subagentes aparecem no escritório conforme o Codex emite os eventos. Os hooks deste repositório enviam somente nomes e estados de sessão, subagente, ferramenta e projeto ao servidor local.
+
+O ChatGPT Work continua exibindo o quadro de tarefas quando você chama o app. A atualização automática é fornecida pelos hooks do Codex local.
+
+[Documentação dos hooks do Codex](https://learn.chatgpt.com/docs/hooks)
+
 ## Usar os agentes no Codex ou no VS Code
 
 Abra a raiz do repositório no VS Code ou no Codex. No VS Code, use o painel da extensão **Codex**. Os agentes do projeto ficam em `.codex/agents/`, com um arquivo TOML por perfil.

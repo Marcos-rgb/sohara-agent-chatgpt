@@ -242,13 +242,13 @@ describe('privacy', () => {
 });
 
 describe('registry', () => {
-  it('exposes claude-code and stubs', () => {
+  it('exposes the live adapters and stubs', () => {
     resetAdapters();
     expect(getAdapter('claude-code')).toBe(claudeCodeAdapter);
-    expect(listProviders()).toEqual(['claude-code']);
+    expect(listProviders()).toEqual(['claude-code', 'codex']);
     const ids = listAdapters().map((a) => a.id);
     expect(ids).toEqual(expect.arrayContaining(['claude-code', 'codex', 'opencode', 'gemini-cli', 'openclaw']));
-    expect(getAdapter('codex')).toBeUndefined();
+    expect(getAdapter('codex')?.displayName).toBe('OpenAI Codex');
     expect(listAdapters().find((a) => a.id === 'codex')!.normalize({}, NOW)).toEqual([]);
     expect(getAdapter('nope')).toBeUndefined();
   });
@@ -258,7 +258,7 @@ describe('registry', () => {
     expect(getAdapter('codex')?.displayName).toBe('Codex (test)');
     expect(listProviders()).toContain('codex');
     resetAdapters();
-    expect(getAdapter('codex')).toBeUndefined();
+    expect(getAdapter('codex')?.displayName).toBe('OpenAI Codex');
   });
 });
 

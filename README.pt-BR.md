@@ -11,6 +11,10 @@ Abra [Plugins do ChatGPT](https://chatgpt.com/plugins), selecione **Sohara Agent
 
 O quadro mostra até 12 tarefas, com resumo por status, progresso, responsável e detalhes. A lista pode ser usada em aparelhos sem WebGL. Para atualizar os dados, peça ao ChatGPT que reabra o quadro com o andamento atual. O painel recebe as informações dessa chamada e não tem acesso automático a outras conversas ou a agentes internos.
 
+## Acompanhar agentes reais do Codex
+
+Execute `npm ci` e `npm run live`, mantenha o terminal aberto e inicie uma sessão do Codex na pasta do repositório. O [guia do escritório ao vivo](docs/chatgpt.md#acompanhar-o-codex-em-tempo-real) mostra como ativar os hooks e ver os subagentes.
+
 ## Testar no computador
 
 Use Node.js 22.22.2 ou mais recente.

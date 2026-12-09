@@ -51,7 +51,8 @@
     "build:site": "vite build --mode chatgpt && esbuild chatgpt/site.ts --bundle --platform=browser --format=esm --minify --loader:.html=text --outfile=dist/server/index.js",
     "setup:claude": "node scripts/setup.mjs",
     "start:claude": "node scripts/start.mjs",
-    "dev:claude": "node scripts/dev.mjs"
+    "dev:claude": "node scripts/dev.mjs",
+    "live": "npm run build && node scripts/start.mjs"
   },
   "dependencies": {
     "@fontsource-variable/jetbrains-mono": "^5.3.0",

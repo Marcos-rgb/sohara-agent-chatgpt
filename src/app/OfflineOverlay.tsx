@@ -49,7 +49,7 @@ export function OfflineOverlay({ onDismiss }: { onDismiss: () => void }) {
           {t('app.offline.body')}
         </p>
         <div className="mt-4">
-          <CommandLine command="npm run start:claude" />
+          <CommandLine command="npm run live" />
         </div>
         {/* Countdown re-renders every 500ms: deliberately not a live region. */}
         <p className="mt-3 font-mono text-[11px] text-ink-400">
