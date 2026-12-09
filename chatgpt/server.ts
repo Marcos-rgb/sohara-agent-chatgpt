@@ -59,5 +59,6 @@ createServer(async (req, res) => {
     if (!res.writableEnded) res.end();
   }
 }).listen(port, hostname, () => {
-  console.log(`Sohara Agent MCP · http://${hostname}:${port}/mcp`);
+  console.log(`Sohara Agent · prévia local em http://${hostname}:${port}/preview`);
+  console.log(`Servidor MCP · http://${hostname}:${port}/mcp`);
 });

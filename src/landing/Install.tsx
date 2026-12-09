@@ -9,8 +9,8 @@ const STEPS: { id: string; lines: string[] }[] = [
     id: 'clone',
     lines: [`git clone ${REPO_URL}.git`, 'cd sohara-agent', 'npm install'],
   },
-  { id: 'setup', lines: ['npm run setup'] },
-  { id: 'start', lines: ['npm start'] },
+  { id: 'setup', lines: ['npm run setup:claude'] },
+  { id: 'start', lines: ['npm run start:claude'] },
   { id: 'session', lines: ['# in any project folder, in another terminal', 'claude'] },
 ];
 
@@ -20,7 +20,7 @@ const COMMANDS: { cmd: string; key: string }[] = [
   { cmd: 'npm run hooks:uninstall', key: 'landing.install.cmd.uninstallHooks' },
   { cmd: 'npm run uninstall', key: 'landing.install.cmd.uninstall' },
   { cmd: 'npm run simulate', key: 'landing.install.cmd.simulate' },
-  { cmd: 'npm run dev', key: 'landing.install.cmd.dev' },
+  { cmd: 'npm run dev:claude', key: 'landing.install.cmd.dev' },
 ];
 
 function Requirement({ name, children }: { name: string; children: ReactNode }) {
@@ -92,7 +92,7 @@ export function Install() {
             <ul className="mt-3 space-y-3 text-sm leading-relaxed text-ink-300">
               <li>{t('landing.install.win.shells')}</li>
               <li>
-                {t('landing.install.win.policy')} <InlineCode>npm.cmd run setup</InlineCode>
+                {t('landing.install.win.policy')} <InlineCode>npm.cmd run setup:claude</InlineCode>
               </li>
               <li>{t('landing.install.win.node')}</li>
               <li>{t('landing.install.win.firewall')}</li>

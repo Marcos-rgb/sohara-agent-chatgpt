@@ -21,8 +21,8 @@ body:
     attributes:
       label: Steps to reproduce
       placeholder: |
-        1. npm run setup (scope: project)
-        2. npm start
+        1. npm run setup:claude (scope: project)
+        2. npm run start:claude
         3. Start a new Claude Code session and ...
     validations:
       required: true
@@ -76,7 +76,7 @@ body:
     id: logs
     attributes:
       label: Relevant logs
-      description: Service output (`npm start -- --verbose`), hook diagnostics (`AGENT_OFFICE_DEBUG=1`) or browser console errors.
+      description: Service output (`npm run start:claude -- --verbose`), hook diagnostics (`AGENT_OFFICE_DEBUG=1`) or browser console errors.
       render: text
   - type: checkboxes
     id: checks

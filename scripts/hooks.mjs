@@ -423,7 +423,7 @@ export async function showStatus({ checkClaude = true } = {}) {
   log(c.bold('Sohara Agent — status'));
   info(`Data folder: ${dataDir()}`);
   if (cfg) ok(`Config: ${configPath()} ${c.dim(`(port ${port}; token present, not shown)`)}`);
-  else warn(`Config: ${configPath()} not found — run ${cmd('npm run setup')}`);
+  else warn(`Config: ${configPath()} not found — run ${cmd('npm run setup:claude')}`);
   const hookPath = installedHookPath();
   if (fs.existsSync(hookPath)) ok(`Hook script: ${hookPath}`);
   else info(`Hook script: not installed (${hookPath})`);
@@ -464,7 +464,7 @@ export async function showStatus({ checkClaude = true } = {}) {
   } else if (probe.status) {
     warn(`Something answered on port ${port} with HTTP ${probe.status} — is it Sohara Agent?`);
   } else {
-    info(`Not running on port ${port}. Start it with ${cmd('npm start')}`);
+    info(`Not running on port ${port}. Start it with ${cmd('npm run start:claude')}`);
   }
 
   if (checkClaude) {
@@ -569,7 +569,7 @@ async function main(argv) {
         if (r.status === 'installed' || r.status === 'unchanged') {
           log();
           ok(c.bold('Done.'));
-          hint(`1. Start the office:        ${cmd('npm start')}  ->  http://127.0.0.1:${effectivePort(readConfig())}`);
+          hint(`1. Start the office:        ${cmd('npm run start:claude')}  ->  http://127.0.0.1:${effectivePort(readConfig())}`);
           hint('2. Start a NEW Claude Code session (running sessions keep their old hooks).');
           hint(`3. Check anytime with:      ${cmd('npm run hooks:status')}`);
         }

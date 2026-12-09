@@ -11,7 +11,7 @@ service answers. Most problems are one of the cases below.
 
 ## Nothing appears in the office
 
-1. Is the service running? `npm start` must stay open in a terminal. Open
+1. Is the service running? `npm run start:claude` must stay open in a terminal. Open
    `http://127.0.0.1:4317/api/health` — it should answer with JSON.
 2. Did you start a **new** Claude Code session after installing the hooks? Running sessions keep
    the hooks they loaded at startup.
@@ -23,7 +23,7 @@ service answers. Most problems are one of the cases below.
 
 ## Port 4317 is already in use
 
-`npm start` checks the port before building or starting anything:
+`npm run start:claude` checks the port before building or starting anything:
 
 - If Agent Office 3D is already running there, it just opens it
   (`Agent Office 3D ... is already running at http://127.0.0.1:4317`).
@@ -40,20 +40,20 @@ service answers. Most problems are one of the cases below.
 
   ```bash
   # PowerShell
-  $env:AGENT_OFFICE_PORT = "4318"; npm start
+  $env:AGENT_OFFICE_PORT = "4318"; npm run start:claude
   # bash / zsh
-  AGENT_OFFICE_PORT=4318 npm start
+  AGENT_OFFICE_PORT=4318 npm run start:claude
   ```
 
   For a permanent change, edit `port` in `~/.agent-office-3d/config.json` (the hook, the service
-  and the `npm run dev` proxy all read it). If you use the environment variable instead, it must also be set in the
+  and the `npm run dev:claude` proxy all read it). If you use the environment variable instead, it must also be set in the
   environment that launches Claude Code, so the hook uses the same port.
 
 ## "Dependencies are not installed"
 
-`npm start` and `npm run dev` stop with this message when `node_modules` is missing or incomplete
+`npm run start:claude` and `npm run dev:claude` stop with this message when `node_modules` is missing or incomplete
 (for example right after cloning). Run `npm install` in the repository folder and try again.
-`npm run setup` runs `npm install` for you when needed.
+`npm run setup:claude` runs `npm install` for you when needed.
 
 ## Hooks run but no events arrive
 
@@ -80,7 +80,7 @@ Typical messages:
 | `POST -> HTTP 202` (or another 2xx) | Works — a "test" character should appear |
 | `service unreachable (ECONNREFUSED)` | The service is not running, or is on another port |
 | `POST -> HTTP 401` / `403` | Token mismatch: the hook and the service read different `config.json` files (check `AGENT_OFFICE_HOME`) |
-| `no valid config.json found` | Run `npm run setup` |
+| `no valid config.json found` | Run `npm run setup:claude` |
 | `disabled via AGENT_OFFICE_DISABLED=1` | Unset `AGENT_OFFICE_DISABLED` |
 
 To see hook diagnostics during a real Claude Code session, start Claude Code with
@@ -131,7 +131,7 @@ The 3D office needs WebGL.
 
 The office shows an overlay when it cannot reach the local service, and reconnects automatically.
 
-- Start (or restart) `npm start`; keep the tab open — it reconnects on its own.
+- Start (or restart) `npm run start:claude`; keep the tab open — it reconnects on its own.
 - Use **Retry now** to reconnect immediately, or **Open demo mode** to explore without the service.
 - If you opened the page from another address (for example a LAN IP), use
   `http://127.0.0.1:4317/#/office` instead: the service only accepts loopback hosts.
@@ -154,7 +154,7 @@ When a session ends normally (`/exit`, `SessionEnd`), its character and all its 
 A terminal that was killed or closed may never send `SessionEnd`, so the service cannot know the
 session is gone. Such a character stays at its desk (as `unknown` if it was working) and is
 **removed automatically after 3 hours without any event** — it is removed, not shown as an error.
-If you do not want to wait, restart the service (Ctrl+C, then `npm start`); the browser tab
+If you do not want to wait, restart the service (Ctrl+C, then `npm run start:claude`); the browser tab
 reconnects on its own. A session that is still alive but was silent for 3 hours (for example left
 on a permission prompt) reappears on its next event.
 
@@ -180,7 +180,7 @@ immediately without doing anything. Unset it to re-enable. To remove the hooks c
 | Where | How |
 | --- | --- |
 | Hook | `AGENT_OFFICE_DEBUG=1` — short diagnostics on stderr, never payload contents |
-| Service | `npm start -- --verbose` — logs event kinds and counts, never contents |
+| Service | `npm run start:claude -- --verbose` — logs event kinds and counts, never contents |
 | Browser | DevTools console and the **Network → WS** tab for `/ws` messages |
 
 ## Still stuck?

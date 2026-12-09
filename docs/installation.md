@@ -45,8 +45,8 @@ claude --version
    ```
 
    If PowerShell reports `npm.ps1 cannot be loaded because running scripts is disabled on this
-   system`, either use `npm.cmd` (for example `npm.cmd install`, `npm.cmd run setup`,
-   `npm.cmd start`) or allow locally created scripts for your user:
+   system`, either use `npm.cmd` (for example `npm.cmd install`, `npm.cmd run setup:claude`,
+   `npm.cmd run start:claude`) or allow locally created scripts for your user:
 
    ```powershell
    Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
@@ -55,13 +55,13 @@ claude --version
 3. **Run the guided setup**:
 
    ```powershell
-   npm run setup
+   npm run setup:claude
    ```
 
 4. **Start the office**:
 
    ```powershell
-   npm start
+   npm run start:claude
    ```
 
 5. **Open a new Claude Code session** in another terminal, in any project folder:
@@ -97,8 +97,8 @@ Notes for Windows:
    git clone https://github.com/vitormenoli/agent-office-3d.git
    cd agent-office-3d
    npm install
-   npm run setup
-   npm start
+   npm run setup:claude
+   npm run start:claude
    ```
 
 3. Open a new Claude Code session in another terminal (`claude`).
@@ -107,7 +107,7 @@ Notes for Windows:
 > available there too (for example by having your version manager initialize in `~/.zshenv` /
 > `~/.bashrc`, or by setting a default version: `nvm alias default 22`).
 
-## What `npm run setup` does
+## What `npm run setup:claude` does
 
 1. Checks Node.js (>= 20.19) and npm.
 2. Builds the web app (`dist/`) and the local service (`dist-server/`).
@@ -127,9 +127,9 @@ Notes for Windows:
 Non-interactive options:
 
 ```bash
-npm run setup -- --yes --scope user
-npm run setup -- --yes --scope project --project ../my-app
-npm run setup -- --skip-hooks
+npm run setup:claude -- --yes --scope user
+npm run setup:claude -- --yes --scope project --project ../my-app
+npm run setup:claude -- --skip-hooks
 ```
 
 Hooks can also be managed directly:
@@ -157,7 +157,7 @@ All flags and the exact JSON that gets added are documented in
 2. Inside a **new** Claude Code session, run `/hooks`. You should see entries whose command ends
    with `--agent-office-3d`.
 
-3. With `npm start` running, open `http://127.0.0.1:4317/#/office`. When you send a prompt in
+3. With `npm run start:claude` running, open `http://127.0.0.1:4317/#/office`. When you send a prompt in
    Claude Code, a character appears and starts working.
 
 4. Optional — test the UI without Claude Code:
@@ -174,12 +174,12 @@ All flags and the exact JSON that gets added are documented in
 cd agent-office-3d
 git pull
 npm install
-npm run setup -- --rebuild
+npm run setup:claude -- --rebuild
 ```
 
 `--rebuild` forces a fresh build (setup otherwise reuses an existing one). Your config and token
 are kept. Choose the same hook scope as before: reinstalling refreshes the copied hook script and
-never duplicates entries. Then restart `npm start` and start new Claude Code sessions.
+never duplicates entries. Then restart `npm run start:claude` and start new Claude Code sessions.
 
 ## Next steps
 

@@ -52,8 +52,8 @@ Maintainer checklist for publishing Agent Office 3D to GitHub and releasing a ve
 - [ ] `npm run check` passes (lint, typecheck, tests, build, build:pages).
 - [ ] CI is green on Ubuntu (Node 22, 24) and Windows (Node 22).
 - [ ] Manual test on **Windows** (PowerShell and Git Bash) and on macOS or Linux:
-  - [ ] `npm run setup` → project scope on a scratch project → settings backup created;
-  - [ ] `npm start` opens `http://127.0.0.1:4317/#/office`;
+  - [ ] `npm run setup:claude` → project scope on a scratch project → settings backup created;
+  - [ ] `npm run start:claude` opens `http://127.0.0.1:4317/#/office`;
   - [ ] a new Claude Code session appears; prompts → working; a permission prompt → waiting;
         subagents appear and leave; `Stop` → done → available; closing the session → disconnected;
   - [ ] `npm run hooks:status` is accurate;

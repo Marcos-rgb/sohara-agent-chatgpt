@@ -36,7 +36,7 @@ npm run uninstall -- --purge-data
 
 Non-interactive: add `--yes`.
 
-Finally, stop `npm start` if it is running and delete the cloned folder.
+Finally, stop `npm run start:claude` if it is running and delete the cloned folder.
 
 ## Remove only the hooks
 

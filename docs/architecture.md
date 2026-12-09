@@ -86,7 +86,7 @@ current state are ignored (async hooks can arrive slightly out of order).
 
 ## Security model
 
-- **Loopback only.** The service binds to `127.0.0.1`; binding elsewhere requires `--allow-remote` (the Host header check stays on; extra host names must be listed with `--allowed-host <name>`). `npm run dev` passes `--dev` so the Vite dev origin (port 5173) is trusted only in development.
+- **Loopback only.** The service binds to `127.0.0.1`; binding elsewhere requires `--allow-remote` (the Host header check stays on; extra host names must be listed with `--allowed-host <name>`). `npm run dev:claude` passes `--dev` so the Vite dev origin (port 5173) is trusted only in development.
 - **Token.** Ingest requires the random 48-hex-character token from `config.json`, compared in
   constant time; it is never printed or logged.
 - **DNS rebinding / CSRF.** `Host` must be a loopback name with the service port; `Origin` is

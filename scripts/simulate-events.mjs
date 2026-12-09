@@ -165,7 +165,7 @@ async function main() {
   const cfg = readConfig();
   if (!cfg) {
     console.error('  No Sohara Agent config found (token missing).');
-    console.error('  Run "npm run setup" or "npm start" once first, then try again.');
+    console.error('  Run "npm run setup:claude" or "npm run start:claude" once first, then try again.');
     process.exit(1);
   }
   const port = opts.port ?? effectivePort(cfg);
@@ -177,7 +177,7 @@ async function main() {
     if (!res.ok || body?.name !== 'agent-office-3d') throw new Error('unexpected response');
   } catch {
     console.error(`  The Sohara Agent service is not reachable at ${base}.`);
-    console.error('  Start it with "npm start" (or "npm run dev") and run this again.');
+    console.error('  Start it with "npm run start:claude" (or "npm run dev:claude") and run this again.');
     process.exit(1);
   }
 

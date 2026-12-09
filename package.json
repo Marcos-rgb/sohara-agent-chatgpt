@@ -28,9 +28,9 @@
     "node": ">=20.19.0"
   },
   "scripts": {
-    "setup": "node scripts/setup.mjs",
-    "start": "node scripts/start.mjs",
-    "dev": "node scripts/dev.mjs",
+    "setup": "npm run build:chatgpt",
+    "start": "npm run start:chatgpt",
+    "dev": "vite --mode chatgpt --open /chat-office.html",
     "build": "npm run build:app && npm run build:server",
     "build:app": "vite build",
     "build:server": "node scripts/build-server.mjs",
@@ -48,7 +48,10 @@
     "check": "npm run lint && npm run typecheck && npm run test && npm run build && npm run build:pages && npm run build:chatgpt",
     "build:chatgpt": "vite build --mode chatgpt && esbuild chatgpt/server.ts --bundle --platform=node --format=esm --packages=external --outfile=chatgpt/server.mjs",
     "start:chatgpt": "node chatgpt/server.mjs",
-    "build:site": "vite build --mode chatgpt && esbuild chatgpt/site.ts --bundle --platform=browser --format=esm --minify --loader:.html=text --outfile=dist/server/index.js"
+    "build:site": "vite build --mode chatgpt && esbuild chatgpt/site.ts --bundle --platform=browser --format=esm --minify --loader:.html=text --outfile=dist/server/index.js",
+    "setup:claude": "node scripts/setup.mjs",
+    "start:claude": "node scripts/start.mjs",
+    "dev:claude": "node scripts/dev.mjs"
   },
   "dependencies": {
     "@fontsource-variable/jetbrains-mono": "^5.3.0",

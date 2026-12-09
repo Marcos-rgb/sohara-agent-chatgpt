@@ -27,7 +27,7 @@ Claude Code ──(hook event JSON on stdin)──► node claude-code-hook.mjs 
                                          3D office in your browser
 ```
 
-1. `npm run setup` (or `npm run hooks:install`) copies
+1. `npm run setup:claude` (or `npm run hooks:install`) copies
    [`integrations/claude-code/hook.mjs`](../integrations/claude-code/hook.mjs) to
    `~/.agent-office-3d/bin/claude-code-hook.mjs` and adds one **async** hook entry per event to the
    Claude Code settings file you choose.
@@ -109,7 +109,7 @@ terminals pass `--yes`. Nothing is ever installed into the user scope without yo
 
 ```bash
 # Guided setup (build, config, Claude Code detection, hook installation)
-npm run setup
+npm run setup:claude
 
 # Install for ONE project (recommended to start) -> <project>/.claude/settings.local.json
 # Pass the project folder: npm runs scripts from the agent-office-3d folder, so relative paths
@@ -187,7 +187,7 @@ backup back over the settings file.
 | Variable | Effect |
 | --- | --- |
 | `AGENT_OFFICE_HOME` | Use another data folder instead of `~/.agent-office-3d` (keep it inside your user profile) |
-| `AGENT_OFFICE_PORT` | Override the port (hook, service and the `npm run dev` proxy) |
+| `AGENT_OFFICE_PORT` | Override the port (hook, service and the `npm run dev:claude` proxy) |
 | `AGENT_OFFICE_DISABLED=1` | The hook does nothing (temporary off switch without uninstalling) |
 | `AGENT_OFFICE_DEBUG=1` | The hook prints short diagnostics to stderr (never payload contents) |
 | `CLAUDE_CONFIG_DIR` | Claude Code's config folder (user-scope settings live here) |
@@ -208,7 +208,7 @@ echo '{"session_id":"test","hook_event_name":"SessionStart","source":"startup","
 - **Killed terminals.** Ctrl+C, closing the terminal or a crash may not emit `SessionEnd`, and
   nothing tells the service the process is gone. Such a session stays at its desk (a **working**
   one turns **unknown** after 5 minutes) and is **removed automatically after 3 hours without
-  events**, together with its subagents. To clear it sooner, restart the service (`npm start`).
+  events**, together with its subagents. To clear it sooner, restart the service (`npm run start:claude`).
   The same 3-hour rule applies to a session left waiting on a permission prompt for that long; it
   reappears on its next event.
 - **Ordering.** Async hooks run in parallel processes, so events can arrive slightly out of order.
@@ -229,9 +229,9 @@ echo '{"session_id":"test","hook_event_name":"SessionStart","source":"startup","
 ## Troubleshooting
 
 - `npm run hooks:status` — shows where hooks are installed and whether the service answers.
-- Nothing appears: make sure `npm start` is running, start a **new** Claude Code session, and run
+- Nothing appears: make sure `npm run start:claude` is running, start a **new** Claude Code session, and run
   `/hooks` inside Claude Code to see that the Agent Office entries are listed.
-- Wrong port: the hook, the service and the `npm run dev` proxy all read `config.json`;
+- Wrong port: the hook, the service and the `npm run dev:claude` proxy all read `config.json`;
   `AGENT_OFFICE_PORT` overrides it (set it where Claude Code is launched too, or the hook keeps
   using the config port).
 - If the hook finds no valid `config.json`, or the service is down or answers with an error, the

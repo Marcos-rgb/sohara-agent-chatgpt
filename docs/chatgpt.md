@@ -4,7 +4,13 @@ O Sohara Agent é um app MCP que renderiza um quadro de tarefas junto à convers
 
 ## Executar e testar
 
-Com Node.js 22.22.2 ou mais recente, instale as dependências com `npm ci`, gere o app com `npm run build:chatgpt` e inicie com `npm run start:chatgpt`.
+A versão hospedada funciona diretamente no ChatGPT. Para testar a prévia no seu computador, use Node.js 22.22.2 ou mais recente e rode:
+
+```powershell
+npm ci
+npm run setup
+npm start
+```
 
 - **Prévia independente** em [127.0.0.1:8787/preview](http://127.0.0.1:8787/preview), com dados fictícios.
 - **MCP Inspector** com `npx @modelcontextprotocol/inspector`. Selecione Streamable HTTP, conecte a `http://127.0.0.1:8787/mcp` e chame `show_sohara_office`.

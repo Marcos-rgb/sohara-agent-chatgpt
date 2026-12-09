@@ -58,7 +58,7 @@ function HeroTerminal() {
       </div>
       <div className="min-h-[17.5rem] overflow-hidden px-4 py-4 font-mono text-[12.5px] leading-6 sm:text-[13px]" aria-hidden="true">
         <p>
-          <span className="text-brand">&gt;</span> <span className="text-ink-100">npm start</span>
+          <span className="text-brand">&gt;</span> <span className="text-ink-100">npm run start:claude</span>
         </p>
         <p className="text-ink-400">
           {t('landing.hero.terminal.listening')} <span className="text-ink-200">http://127.0.0.1:4317</span>

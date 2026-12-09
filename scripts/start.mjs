@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// npm start: build if needed, start the local service, open the office in the browser.
+// npm run start:claude: build if needed, start the local service, open the office in the browser.
 //
 // Own flags:   --no-open           don't open the browser (also: CI or AGENT_OFFICE_NO_OPEN env)
 //              --rebuild           force "npm run build" first
@@ -26,7 +26,7 @@ function nodeTooOld() {
 if (nodeTooOld()) {
   console.error(
     `\n  Sohara Agent needs Node.js ${MIN_NODE.join('.')} or newer (you have ${process.versions.node}).\n` +
-      '  Install the current LTS from https://nodejs.org/ and run "npm start" again.\n',
+      '  Install the current LTS from https://nodejs.org/ and run "npm run start:claude" again.\n',
   );
   process.exit(1);
 }
@@ -143,7 +143,7 @@ const missing = needsBuild ? missingDependencies(ROOT) : missingDependencies(ROO
 if (missing.length > 0) {
   console.error(
     `\n  Dependencies are not installed (missing: ${missing.join(', ')}).\n` +
-      `  Run "npm install" in ${ROOT}, then "npm start" again (or "npm run setup" for the guided setup).\n`,
+      `  Run "npm install" in ${ROOT}, then "npm run start:claude" again (or "npm run setup:claude" for the guided setup).\n`,
   );
   process.exit(1);
 }
@@ -152,7 +152,7 @@ if (needsBuild) {
   console.log('\n  First run (or missing build): building Sohara Agent. This takes a moment...\n');
   const code = await run('npm run build');
   if (code !== 0) {
-    console.error('\n  Build failed. Fix the errors above, then run "npm start" again.\n');
+    console.error('\n  Build failed. Fix the errors above, then run "npm run start:claude" again.\n');
     process.exit(code);
   }
 }

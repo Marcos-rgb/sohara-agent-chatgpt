@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// npm run dev: local service (esbuild watch + auto-restart) and Vite dev server, side by side.
+// npm run dev:claude: local service (esbuild watch + auto-restart) and Vite dev server, side by side.
 //   UI with hot reload: http://127.0.0.1:5173/#/office  (Vite proxies /api and /ws to the service)
-// Extra arguments are forwarded to the service (e.g. npm run dev -- --verbose).
+// Extra arguments are forwarded to the service (e.g. npm run dev:claude -- --verbose).
 // Ctrl+C stops everything (Windows-safe: process trees are killed with taskkill).
 import { spawn, spawnSync } from 'node:child_process';
 import path from 'node:path';
@@ -14,7 +14,7 @@ const missing = missingDependencies(ROOT_DIR);
 if (missing.length > 0) {
   console.error(
     `\n  Dependencies are not installed (missing: ${missing.join(', ')}).\n` +
-      `  Run "npm install" in ${ROOT_DIR}, then "npm run dev" again.\n`,
+      `  Run "npm install" in ${ROOT_DIR}, then "npm run dev:claude" again.\n`,
   );
   process.exit(1);
 }

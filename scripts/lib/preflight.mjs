@@ -65,7 +65,7 @@ export function portBusyMessage(port, { configFile } = {}) {
     `Port ${port} is already in use by another program (it is not Sohara Agent).`,
     'Close that program, or move Sohara Agent to a free port:',
     configFile
-      ? `  - permanently: edit "port" in ${configFile} (the service, the hooks and "npm run dev" all read it)`
+      ? `  - permanently: edit "port" in ${configFile} (the service, the hooks and "npm run dev:claude" all read it)`
       : '  - permanently: edit "port" in ~/.agent-office-3d/config.json',
     '  - once: set AGENT_OFFICE_PORT=<n> (also in the environment that launches Claude Code)',
     process.platform === 'win32'

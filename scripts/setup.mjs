@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// Sohara Agent — guided setup (npm run setup).
+// Sohara Agent — guided setup (npm run setup:claude).
 //
-//   npm run setup -- [--yes] [--scope user|project] [--project <dir>] [--skip-hooks] [--rebuild]
+//   npm run setup:claude -- [--yes] [--scope user|project] [--project <dir>] [--skip-hooks] [--rebuild]
 //
 // Steps: check Node/npm -> dependencies ("npm install" if missing) -> build -> local config -> detect
 // Claude Code -> (optional) hook installation -> next steps.
@@ -49,7 +49,7 @@ function parse(argv) {
   return values;
 }
 
-const USAGE = `Usage: npm run setup -- [options]
+const USAGE = `Usage: npm run setup:claude -- [options]
   --yes, -y               non-interactive: accept the hook installation for the given --scope
   --scope user|project    where to install the Claude Code hooks (user = ALL projects)
   --project <dir>         project folder for --scope project (default: current folder)
@@ -133,7 +133,7 @@ async function main(argv) {
   step(1, TOTAL, 'Checking Node.js and npm');
   if (!nodeIsSupported()) {
     fail(`Node.js ${process.versions.node} is too old. Sohara Agent needs Node.js 20.19 or newer.`);
-    hint('Download the LTS version from https://nodejs.org and run "npm run setup" again.');
+    hint('Download the LTS version from https://nodejs.org and run "npm run setup:claude" again.');
     return 1;
   }
   ok(`Node.js ${process.versions.node}`);
@@ -156,7 +156,7 @@ async function main(argv) {
     const still = missingDependencies(ROOT);
     if (code !== 0 || still.length > 0) {
       fail('"npm install" did not complete (see the output above).');
-      hint(`Run ${cmd('npm install')} in ${ROOT} yourself, then ${cmd('npm run setup')} again.`);
+      hint(`Run ${cmd('npm install')} in ${ROOT} yourself, then ${cmd('npm run setup:claude')} again.`);
       return 1;
     }
     ok('Dependencies installed.');
@@ -172,7 +172,7 @@ async function main(argv) {
     const code = await runBuild();
     if (code !== 0) {
       fail('The build failed (see the output above).');
-      hint(`Retry with ${cmd('npm run build')}, then ${cmd('npm run setup')}.`);
+      hint(`Retry with ${cmd('npm run build')}, then ${cmd('npm run setup:claude')}.`);
       hint('If it keeps failing, reinstall dependencies: delete node_modules and run "npm install".');
       return 1;
     }
@@ -219,13 +219,13 @@ async function main(argv) {
 
   // [7] next steps
   step(7, TOTAL, 'Next steps');
-  log(`  ${c.bold('1.')} Start the office:  ${cmd('npm start')}`);
+  log(`  ${c.bold('1.')} Start the office:  ${cmd('npm run start:claude')}`);
   log(`     Then open ${c.brand(`http://127.0.0.1:${effectivePort(cfg)}`)}`);
   if (hookStatus === 'installed' || hookStatus === 'unchanged') {
     log(`  ${c.bold('2.')} Open a NEW Claude Code session and watch your agent walk to its desk.`);
   } else {
     log(`  ${c.bold('2.')} Connect Claude Code: ${cmd('npm run hooks:install')}`);
-    log(`     Or just explore the demo: ${cmd('npm start')} and click "Demo".`);
+    log(`     Or just explore the demo: ${cmd('npm run start:claude')} and click "Demo".`);
   }
   log(`  ${c.bold('3.')} Status: ${cmd('npm run hooks:status')}   Remove everything: ${cmd('npm run uninstall')}`);
   log();
