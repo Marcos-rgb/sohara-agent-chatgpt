@@ -1,0 +1,90 @@
+{
+  "name": "sohara-agent",
+  "version": "0.1.0",
+  "description": "Escritório 3D e painel de tarefas para o ChatGPT.",
+  "author": "Vitor Menoli (https://vitormenoli.com/)",
+  "license": "MIT",
+  "type": "module",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Marcos-rgb/sohara-agent-chatgpt.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Marcos-rgb/sohara-agent-chatgpt/issues"
+  },
+  "keywords": [
+    "claude-code",
+    "ai-agents",
+    "threejs",
+    "react-three-fiber",
+    "3d",
+    "office",
+    "hooks",
+    "monitoring",
+    "local-first"
+  ],
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "start": "node scripts/start.mjs",
+    "dev": "node scripts/dev.mjs",
+    "build": "npm run build:app && npm run build:server",
+    "build:app": "vite build",
+    "build:server": "node scripts/build-server.mjs",
+    "build:pages": "vite build --mode pages",
+    "preview:pages": "vite preview --mode pages --outDir dist-pages",
+    "hooks:install": "node scripts/hooks.mjs install",
+    "hooks:uninstall": "node scripts/hooks.mjs uninstall",
+    "hooks:status": "node scripts/hooks.mjs status",
+    "uninstall": "node scripts/uninstall.mjs",
+    "simulate": "node scripts/simulate-events.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint .",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.node.json --noEmit",
+    "check": "npm run lint && npm run typecheck && npm run test && npm run build && npm run build:pages && npm run build:chatgpt",
+    "build:chatgpt": "vite build --mode chatgpt && esbuild chatgpt/server.ts --bundle --platform=node --format=esm --packages=external --outfile=chatgpt/server.mjs",
+    "start:chatgpt": "node chatgpt/server.mjs",
+    "build:site": "vite build --mode chatgpt && esbuild chatgpt/site.ts --bundle --platform=browser --format=esm --minify --loader:.html=text --outfile=dist/server/index.js"
+  },
+  "dependencies": {
+    "@fontsource-variable/jetbrains-mono": "^5.3.0",
+    "@fontsource-variable/space-grotesk": "^5.3.0",
+    "@modelcontextprotocol/ext-apps": "^2.0.4",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "@react-three/postprocessing": "^3.2.2",
+    "postprocessing": "^6.39.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0",
+    "ws": "^8.23.1",
+    "zod": "^4.6.7",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^22.20.7",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "@types/ws": "^8.18.2",
+    "@vitejs/plugin-react": "^6.3.1",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.16.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
+    "jsdom": "^31.0.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vite": "^8.4.1",
+    "vite-plugin-singlefile": "^2.3.4",
+    "vitest": "^5.1.2"
+  }
+}

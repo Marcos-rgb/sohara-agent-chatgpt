@@ -1,0 +1,73 @@
+@import 'tailwindcss';
+
+/*
+ * Sohara Agent design tokens.
+ * Midnight blue surfaces, periwinkle accent and dedicated status colors.
+ */
+@theme {
+  --font-sans: 'Space Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'Cascadia Code', Consolas, monospace;
+
+  --color-brand: #a7bcff;
+  --color-brand-200: #dce6ff;
+  --color-brand-300: #c7d5ff;
+  --color-brand-400: #b3c6ff;
+  --color-brand-600: #819be4;
+  --color-brand-700: #647fc6;
+  --color-brand-900: #263969;
+
+  --color-ink-950: #0b1020;
+  --color-ink-900: #111a2c;
+  --color-ink-850: #141f33;
+  --color-ink-800: #1b263b;
+  --color-ink-700: #29354c;
+  --color-ink-600: #3a4863;
+  --color-ink-500: #566680;
+  --color-ink-400: #98a7c1;
+  --color-ink-300: #b2bfd6;
+  --color-ink-200: #ced8eb;
+  --color-ink-100: #edf2ff;
+
+  --color-state-available: #77dd77;
+  --color-state-working: #7fb8ff;
+  --color-state-waiting: #ffd166;
+  --color-state-done: #a3e8a3;
+  --color-state-error: #ff5f5f;
+  --color-state-disconnected: #858d85;
+  --color-state-unknown: #b39dff;
+}
+
+html,
+body,
+#root {
+  background: var(--color-ink-950);
+  color: var(--color-ink-100);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-brand) 35%, transparent);
+  color: #fff;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-ink-600) transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
