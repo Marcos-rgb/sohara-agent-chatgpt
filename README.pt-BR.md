@@ -2,7 +2,7 @@
 
 Escritório 3D e quadro de tarefas para o ChatGPT. Abra um plano da conversa, veja o andamento de cada tarefa e explore os detalhes selecionando um cartão ou um personagem.
 
-[English](README.md) · [Integração com o ChatGPT](docs/chatgpt.md)
+[English](README.md) · [Integração com o ChatGPT](docs/chatgpt.md) · [Agentes no Codex e no VS Code](docs/chatgpt.md#usar-os-agentes-no-codex-ou-no-vs-code)
 [Abrir a prévia privada em 3D](https://sohara-agent.astro777-4804.chatgpt.site) · [Abrir Plugins do ChatGPT](https://chatgpt.com/plugins)
 
 ## Usar no ChatGPT

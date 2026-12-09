@@ -20,6 +20,28 @@ npm start
 
 No ChatGPT, abra **Plugins → Pessoais → Criados por você**, selecione **Sohara Agent** e instale ou conecte se aparecer essa opção. Em uma conversa, digite `@Sohara Agent` e peça para abrir o quadro com as tarefas da conversa.
 
+## Usar os agentes no Codex ou no VS Code
+
+Abra a raiz do repositório no VS Code ou no Codex. No VS Code, use o painel da extensão **Codex**. Os agentes do projeto ficam em `.codex/agents/`, com um arquivo TOML por perfil.
+
+| Agente | Função |
+| --- | --- |
+| `planejador` | Examina o projeto e propõe o plano. |
+| `executor` | Implementa a tarefa e verifica o resultado. |
+| `revisor` | Revisa as alterações e aponta problemas. |
+
+Envie ao Codex um pedido explícito, por exemplo:
+
+> Use os subagentes deste projeto. Peça ao planejador para analisar a tarefa, ao executor para implementar o plano e ao revisor para conferir o resultado. Ao terminar, se o Sohara Agent estiver disponível, chame a ferramenta `show_sohara_office` com o status confirmado de cada tarefa.
+>
+> Tarefa: [descreva o que quer que seja feito].
+
+Se o Sohara Agent estiver disponível em **Plugins** no Codex, use a integração existente. Se precisar configurar o servidor pela extensão, abra **Configurações → MCP servers → Add server**, selecione **Streamable HTTP** e informe `https://sohara-agent.astro777-4804.chatgpt.site/mcp`. Autentique com a conta que tem acesso ao site, caso solicitado, e reinicie a extensão.
+
+O Codex executa os subagentes. O escritório recebe um quadro com os estados enviados pelo Codex quando a ferramenta é chamada. Para ver a cena 3D dentro de uma conversa, use o Sohara Agent no ChatGPT Work.
+
+[Documentação de subagentes do Codex](https://learn.chatgpt.com/docs/agent-configuration/subagents) · [Configuração MCP no Codex](https://learn.chatgpt.com/docs/extend/mcp)
+
 ## Hospedar em outro ambiente
 
 1. Hospede o serviço MCP em uma plataforma que execute Node.js e forneça um endereço HTTPS. A compilação inclui `dist-chatgpt/chat-office.html` e `chatgpt/server.mjs`.
