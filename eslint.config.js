@@ -4,7 +4,7 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import globals from 'globals';
 
 export default tseslint.config(
-  { ignores: ['dist', 'dist-pages', 'dist-server', 'dist-chatgpt', 'chatgpt/server.mjs', 'node_modules', 'coverage', '.agent-office-test'] },
+  { ignores: ['dist', 'dist-pages', 'dist-server', 'dist-chatgpt', 'dist-extension', 'chatgpt/server.mjs', 'node_modules', 'coverage', '.agent-office-test'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
@@ -15,6 +15,10 @@ export default tseslint.config(
       'react-hooks/rules-of-hooks': 'error',
       'react-hooks/exhaustive-deps': 'warn',
     },
+  },
+  {
+    files: ['extensions/chatgpt-browser/*.js'],
+    languageOptions: { globals: { ...globals.browser, chrome: 'readonly' } },
   },
   {
     files: ['server/**/*.ts', 'scripts/**/*.mjs', 'integrations/**/*.mjs', 'tests/**/*.{ts,mjs}', '*.config.{js,ts}'],

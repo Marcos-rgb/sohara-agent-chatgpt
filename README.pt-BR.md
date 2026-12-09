@@ -5,6 +5,10 @@ Escritório 3D e quadro de tarefas para o ChatGPT. Abra um plano da conversa, ve
 [English](README.md) · [Integração com o ChatGPT](docs/chatgpt.md) · [Agentes no Codex e no VS Code](docs/chatgpt.md#usar-os-agentes-no-codex-ou-no-vs-code)
 [Abrir a prévia privada em 3D](https://sohara-agent.astro777-4804.chatgpt.site) · [Abrir Plugins do ChatGPT](https://chatgpt.com/plugins)
 
+## Usar o ChatGPT comum no Chrome
+
+A extensão abre um escritório 3D com uma casinha para cada conversa que você abrir neste perfil do Chrome. Veja a [instalação e os estados das casinhas](docs/extensao-chrome.md).
+
 ## Usar no ChatGPT
 
 Abra [Plugins do ChatGPT](https://chatgpt.com/plugins), selecione **Sohara Agent** e adicione o app a uma conversa com `@Sohara Agent`. Peça para abrir o escritório com as tarefas da conversa. A integração hospedada funciona sem instalação no computador. Veja o [guia de instalação](docs/chatgpt.md) para exemplos e hospedagem própria.

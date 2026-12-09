@@ -18,3 +18,5 @@ events*.jsonl
 
 /dist-chatgpt/
 /chatgpt/server.mjs
+
+/dist-extension/

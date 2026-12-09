@@ -21,6 +21,18 @@ export function servicePortForDev(): number {
 //  - default ("local"): served by the local Agent Office service at http://127.0.0.1:4317/
 //  - "pages": static demo-only build for GitHub Pages at /agent-office-3d/
 export default defineConfig(({ command, mode }) => {
+  if (mode === 'extension') {
+    return {
+      base: './',
+      publicDir: false,
+      plugins: [react()],
+      build: {
+        outDir: 'dist-extension',
+        rollupOptions: { input: 'browser-office.html' },
+        chunkSizeWarningLimit: 1600,
+      },
+    };
+  }
   if (mode === 'chatgpt') {
     return {
       plugins: [react(), tailwindcss(), viteSingleFile()],

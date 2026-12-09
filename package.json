@@ -52,7 +52,8 @@
     "setup:claude": "node scripts/setup.mjs",
     "start:claude": "node scripts/start.mjs",
     "dev:claude": "node scripts/dev.mjs",
-    "live": "npm run build && node scripts/start.mjs"
+    "live": "npm run build && node scripts/start.mjs",
+    "build:extension": "vite build --mode extension && node scripts/build-browser-extension.mjs"
   },
   "dependencies": {
     "@fontsource-variable/jetbrains-mono": "^5.3.0",
